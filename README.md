@@ -6,6 +6,9 @@ Score a detection against a reference after clipping both to the camera frame. T
 
 An out-of-frame detection can change IoU even when the visible pixels agree. Clip both boxes before evaluating their overlap. [OpenCV, rectangle coordinates](https://docs.opencv.org/4.x/d2/d44/classcv_1_1Rect__.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-osprey](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-osprey.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-osprey)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-osprey** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-osprey-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/osprey#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-osprey-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-osprey-starter-0.1.0.zip)
