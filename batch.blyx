@@ -1,0 +1,50 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use osprey;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn osprey_batch_header() -> str { "pred\ttruth\twidth\theight\tthreshold" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn osprey_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 5 { return [-1]; }
+    let raw_pred = text_trim(args_at(fields, 0));
+    let pred = batch_numbers(raw_pred);
+    if len(pred) == 0 && raw_pred != "[]" { return [1]; }
+    let raw_truth = text_trim(args_at(fields, 1));
+    let truth = batch_numbers(raw_truth);
+    if len(truth) == 0 && raw_truth != "[]" { return [2]; }
+    let raw_width = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_width) { return [3]; }
+    let width = text_number(raw_width);
+    let raw_height = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_height) { return [4]; }
+    let height = text_number(raw_height);
+    let raw_threshold = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_threshold) { return [5]; }
+    let threshold = text_number(raw_threshold);
+    let result = osprey_compare(pred, truth, width, height, threshold);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

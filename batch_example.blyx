@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(osprey_batch_header());
+    println!(osprey_batch_record("-2,0,2,2\t0,0,4,2\t4.0\t4.0\t0.5"));
+    println!(osprey_batch_record("0,0,1,1\t1,0,2,1\t4.0\t4.0\t0.0"));
+}
